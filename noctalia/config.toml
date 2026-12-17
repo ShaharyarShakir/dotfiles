@@ -98,6 +98,12 @@ transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb" ]
 transition_duration = 1500.0
 transition_on_startup = false
 
+[wallpaper.automation]
+enabled = true
+interval_seconds = 60
+order = "random"
+recursive = true
+
 
 [widget.network]
 show_label = false
