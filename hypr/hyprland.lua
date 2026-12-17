@@ -38,6 +38,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
   hl.exec_cmd("noctalia")
   hl.exec_cmd("wvkbd-mobintl --hidden")
+  hl.exec_cmd("voxtype daemon")
 end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -80,9 +81,9 @@ hl.config({
 		},
 
 		blur = {
-			enabled = false,
-			size = 3,
-			passes = 1,
+			enabled = true,
+			size = 8,
+			passes = 3,
 			vibrancy = 0.1696,
 		},
 	},
@@ -142,19 +143,22 @@ end
 
 -- Launch programs
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hyprvoice toggle"))
-hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("~/.config/kitty/scripts/new-kitty.sh"))
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminalWarp))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(secondMod .. " + space", hl.dsp.exec_cmd(runner))
-hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("pkill -x wvkbd-mobintl || wvkbd-mobintl --hidden"))
+local function toggle_osk()
+	return hl.dsp.exec_cmd("if pgrep -x wvkbd-mobintl >/dev/null; then pkill -x wvkbd-mobintl; else wvkbd-mobintl; fi")
+end
+hl.bind(mainMod .. " + K", toggle_osk())
 local ohw = "/home/shaharyarshakir/.local/bin/ohw"
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("whisrs toggle"), {
 	description = "Whisrs: toggle dictation",
 })
 -- Dictation / Voxtype
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("voxtype record-toggle"), {
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("voxtype record toggle"), {
 	description = "Voxtype: toggle recording",
 })
 
@@ -183,7 +187,7 @@ hl.bind("SUPER + M", hl.dsp.exit())
 -- Move focus
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + UP", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "down" }))
 
 -- Switch workspaces / move window to workspace
@@ -194,6 +198,7 @@ for i = 1, 10 do
 end
 
 -- Special workspace (scratchpad)
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitten quick-access-terminal"))
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
